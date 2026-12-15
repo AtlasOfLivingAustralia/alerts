@@ -22,7 +22,7 @@
         <g:render template="/email/header" model="[title: query.name]"/>
         <tr>
           <td style="background-color: #E8E8E8;color: #000;padding: 40px 30px 40px 30px;text-align: center;font-family: 'Roboto', sans-serif;font-size: 22px;line-height: 1.5;">
-            <div> <g:message code="${totalRecords == 1 ? 'email.layers.summary.one' : 'email.layers.summary.other'}" args="[totalRecords]"/>
+            <div> <g:message code="${totalRecords == 1 ? 'email.layers.summary.one' : 'email.layers.summary.other'}" args="[totalRecords as String]"/>
             </div>
           </td>
         </tr>
@@ -45,7 +45,7 @@
                         <g:message code="email.label.source"/> ${oc.source}<br/>
                       </g:if>
                       <g:if test="${oc.minlatitude != null && oc.minlongitude != null && oc.maxlatitude != null && oc.maxlongitude != null}">
-                        <g:message code="email.layers.extents" args="[oc.minlatitude, oc.maxlatitude, oc.minlongitude, oc.maxlongitude]"/><br/>
+                        <g:message code="email.layers.extents" args="[oc.minlatitude as String, oc.maxlatitude as String, oc.minlongitude as String, oc.maxlongitude as String]"/><br/>
                       </g:if>
                       <g:if test="${oc.licence_notes}">
                         <g:message code="email.label.licence"/> <a href="${oc.licence_link}" style="color: #003A70;text-decoration: none;font-family: 'Roboto', sans-serif;font-size: 16px;line-height: 1.5;">${oc.licence_notes}</a><br/>

@@ -109,11 +109,22 @@ class EmailBrandingSpec extends Specification implements GrailsWebUnitTest {
         html.contains('3 spatial layers have been updated')
     }
 
+    def "a summary count is printed as it is, not formatted by the locale"() {
+        given:
+        setPortalBranding()
+
+        when:
+        String html = render(view: '/email/datasets', model: baseModel() + [totalRecords: 1234])
+
+        then:
+        html.contains('1234 datasets have been updated')
+    }
+
     def "the layers email labels come from i18n"() {
         given:
         setPortalBranding()
         Map model = baseModel() + [records: [[displayname: 'Riqueza', keywords: 'riqueza', source: 'MITECO',
-                                              minlatitude: 27.6, maxlatitude: 43.8, minlongitude: -18.3, maxlongitude: 4.4,
+                                              minlatitude: 27.63169, maxlatitude: 43.79975, minlongitude: -18.26365, maxlongitude: 4.40603,
                                               description: 'Número de especies', type: 'Contextual', classification1: 'Nacional']],
                                    totalRecords: 1]
 
@@ -122,9 +133,10 @@ class EmailBrandingSpec extends Specification implements GrailsWebUnitTest {
 
         then:
         html.contains('1 spatial layer has been updated')
+        !html.contains('email.')
         html.contains('Keywords: riqueza')
         html.contains('Source: MITECO')
-        html.contains('Extents: Latitude 27.6 to 43.8, Longitude -18.3 to 4.4')
+        html.contains('Extents: Latitude 27.63169 to 43.79975, Longitude -18.26365 to 4.40603')
         html.contains('Layer type: Contextual')
     }
 }

@@ -30,7 +30,7 @@
                 <g:render template="/email/header" model="[title: query.name]"/>
                 <tr>
                     <td style="background-color: #E8E8E8;color: #000;padding: 40px 30px 40px 30px;text-align: center;font-family: 'Roboto', sans-serif;font-size: 22px;line-height: 1.5;">
-                        <div> <g:message code="${totalRecords == 1 ? 'email.dataresource.summary.one' : 'email.dataresource.summary.other'}" args="[totalRecords]"/>
+                        <div> <g:message code="${totalRecords == 1 ? 'email.dataresource.summary.one' : 'email.dataresource.summary.other'}" args="[totalRecords as String]"/>
                         </div>
                         <div style="padding-top: 20px;">
                             <g:if test="${moreInfo?.queryUrlUIUsed}">
