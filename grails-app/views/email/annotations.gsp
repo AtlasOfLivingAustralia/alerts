@@ -18,28 +18,14 @@
     <tr>
         <td align="center" style="padding: 20px;font-family: 'Roboto', sans-serif;font-size: 16px;line-height: 1.5;">
             <table border="0" cellpadding="0" cellspacing="0" width="650" style="background-color: #ffffff;font-family: 'Roboto', sans-serif;font-size: 16px;line-height: 1.5;border-spacing: 0;border-collapse: collapse;">
-                <!-- Logo -->
-                <tr>
-                    <td style="text-align: center; padding: 20px; background-color: #fff;">
-                        <a href="https://www.ala.org.au" target="_blank" >
-                            <img src="${grailsApplication.config.grails.serverURL + '/assets/email/logo-dark.png'}" height="60" alt="Logo" style="display: block; margin: auto;border: 0;line-height: 100%;">
-                        </a>
-                    </td>
-                </tr>
-                <!-- Header -->
-                <tr>
-                    <td  align="center" background="${grailsApplication.config.grails.serverURL}/assets/email/banner-ocean.png" width="620" height="120" style="color:white;background-color:#003A70;padding: 20px 10px 20px 10px;text-align: center;font-family: 'Roboto', sans-serif;font-size: 16px;line-height: 1.5;background-image:url(${grailsApplication.config.grails.serverURL}/assets/email/banner-ocean.png);background-position: top center;background-size: cover;background-repeat: no-repeat">
-                        <h1 style="font-size: 24px; color: #fff;">ALA Alerts - ${query.name}</h1>
-                        <p style="font-size: 16px; color: #fff;"><strong>${new SimpleDateFormat("dd MMM yyyy").format(new Date())}</strong></p>
-                    </td>
-                </tr>
+                <g:render template="/email/header" model="[title: query.name]"/>
                 <tr>
                     <td style="background-color: #E8E8E8;color: #000;padding: 40px 30px 40px 30px;text-align: center;font-family: 'Roboto', sans-serif;font-size: 22px;line-height: 1.5;">
-                        <div>Annotations on ${totalRecords} occurrence ${totalRecords == 1 ? 'record' : 'records'} have been updated
+                        <div><g:message code="${totalRecords == 1 ? 'email.annotations.summary.one' : 'email.annotations.summary.other'}" args="[totalRecords]"/>
                         </div>
                         <div style="padding-top: 20px;">
                             <g:if test="${moreInfo?.queryUrlUIUsed}">
-                                <a class="btn info-button" href="${moreInfo.queryUrlUIUsed}">View all records</a>
+                                <a class="btn info-button" href="${moreInfo.queryUrlUIUsed}"><g:message code="email.annotations.viewall"/></a>
                             </g:if>
                         </div>
                     </td>
@@ -70,10 +56,10 @@
                                                          ${oc.stateProvince}<br/>
                                                      </g:if>
                                                      <g:if test="${oc.family}">
-                                                         Family: ${oc.family}<br/>
+                                                         <g:message code="email.label.family"/> ${oc.family}<br/>
                                                      </g:if>
                                                      <g:if test="${oc.dataProviderName}">
-                                                         Source: ${oc.dataProviderName}
+                                                         <g:message code="email.label.source"/> ${oc.dataProviderName}
                                                      </g:if>
                                                  </p>
                                              </td>
@@ -85,7 +71,7 @@
                                         <%
                                             def latestAssertion = oc.user_assertions[0] // Get the first (latest) assertion
                                         %>
-                                        <b>Comment:</b><br/>
+                                        <b><g:message code="email.label.comment"/></b><br/>
                                         <i>${StringUtils.abbreviate(latestAssertion.comment, 100)}</i>
                                         <br>-<b>${latestAssertion.userDisplayName}<g:if test="${latestAssertion.created}">,&nbsp;
                                                     <%
@@ -103,7 +89,7 @@
                                 <td style="width: 33%; text-align: right;" >
                                     <g:if test="${oc.image != null}">
                                         <a href="${query.baseUrlForUI}/occurrences/${oc.uuid}">
-                                            <img src="${oc.smallImageUrl}" alt="image for record" style="vertical-align: top;max-width: 150px; width: 150px; height: 150px;border-radius: 6px;line-height: 100%;"/>
+                                            <img src="${oc.smallImageUrl}" alt="${message(code:'biocache.alt.image.for.record')}" style="vertical-align: top;max-width: 150px; width: 150px; height: 150px;border-radius: 6px;line-height: 100%;"/>
                                         </a>
                                     </g:if>
                                     <g:elseif test="${oc.image}">
@@ -112,7 +98,7 @@
                                         </a>
                                     </g:elseif>
                                     <g:else>
-                                        <img src="${grailsApplication.config.grails.serverURL}/assets/email/no-image-available.png" alt="No images" style="vertical-align: top;max-width: 150px; width: 150px;height: 150px;border-radius: 6px;line-height: 100%;" />
+                                        <img src="${grailsApplication.config.grails.serverURL}/assets/email/no-image-available.png" alt="${message(code:'email.image.none')}" style="vertical-align: top;max-width: 150px; width: 150px;height: 150px;border-radius: 6px;line-height: 100%;" />
                                     </g:else>
                                 </td>
                            </tr>

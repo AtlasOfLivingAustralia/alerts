@@ -16,8 +16,8 @@
                 <!-- Logo -->
                 <tr>
                     <td style="text-align: center; padding: 20px; background-color: #fff;font-family: 'Roboto', sans-serif;font-size: 16px;line-height: 1.5;">
-                        <a href="https://www.ala.org.au" target="_blank" style="font-family: 'Roboto', sans-serif;font-size: 16px;line-height: 1.5;">
-                            <img src="${grailsApplication.config.grails.serverURL + '/assets/email/logo-dark.png'}" height="60" alt="Logo" style="display: block;border: 0;line-height: 100%;">
+                        <a href="${grailsApplication.config.getProperty('email.branding.homeUrl', String, 'https://www.ala.org.au')}" target="_blank" style="font-family: 'Roboto', sans-serif;font-size: 16px;line-height: 1.5;">
+                            <img src="${grailsApplication.config.getProperty('email.branding.logoUrl', String, '') ?: grailsApplication.config.grails.serverURL + '/assets/email/logo-dark.png'}" height="60" alt="Logo" style="display: block;border: 0;line-height: 100%;">
                         </a>
                     </td>
                 </tr>
@@ -140,24 +140,27 @@
                 </tr>
                 <tr>
                     <td style="padding: 35px 70px 35px 70px;background-color: #000000;color: #fff;font-family: 'Roboto', sans-serif;font-size: 14px;line-height: 1.43;;text-align: center;">
-                        <p>The Atlas of Living Australia acknowledges Australia's Traditional Owners and pays respect to the past and present Elders of the nation's Aboriginal and Torres Strait Islander communities.</p>
-                        <p>We honour and celebrate the spiritual, cultural and customary connections of Traditional Owners to Country and the biodiversity that forms part of that Country.</p>
+                        ${raw(grailsApplication.config.getProperty('email.branding.acknowledgement', String, ''))}
                     </td>
                 </tr>
                 <tr>
                     <td style="padding: 35px 70px 35px 70px;background-color: #ffffff;color: #000;font-family: 'Roboto', sans-serif;font-size: 14px;line-height: 1.43;text-align: center;">
+                        <g:if test=\"${grailsApplication.config.getProperty('email.branding.footerLogos', Boolean, true)}\">
                         <p>
                             <a href="https://www.education.gov.au/national-collaborative-research-infrastructure-strategy-ncris"><img loading="lazy"  src="${grailsApplication.config.grails.serverURL}/assets/email/NCRIS_150px-150x109.jpg" alt="NCRIS logo" width="125" height="90"></a>&nbsp;
                             &nbsp;<a href="https://csiro.au/"><img loading="lazy" src="${grailsApplication.config.grails.serverURL}/assets/email/CSIRO_Solid_RGB-150x150.png" alt="CSIRO logo" width="90" height="90"></a>&nbsp;
                             &nbsp;<a href="https://www.gbif.org/en/"><img loading="lazy"  src="${grailsApplication.config.grails.serverURL}/assets/email/GBIF_109px.png" alt="GBIF logo" width="171" height="90"></a>
                         </p>
+                        </g:if>
                         <div style="margin-top: 25px;">
+                            <g:if test=\"${grailsApplication.config.getProperty('email.branding.mailingAddress', String, '')}\">
                             <div>
-                                <p>Our mailing address is: </p>
-                                Atlas of Living Australia <br> GPO Box 1700<br> Canberra, ACT 2601<br>Australia
+                                <p><g:message code=\"email.footer.mailingaddress\"/> </p>
+                                ${raw(grailsApplication.config.getProperty('email.branding.mailingAddress', String, ''))}
                             </div>
+                            </g:if>
                             <br/>
-                            You are receiving this email because you opted in to ALA alerts.
+                            <g:message code="email.footer.optin" args="[grailsApplication.config.getProperty('skin.orgNameShort', String, 'ALA')]"/>
                             <br/>
                             Don't want to receive these emails? You can <a href="${unsubscribeOne}" style="color: #C44D34;">unsubscribe</a>.
                         </div>

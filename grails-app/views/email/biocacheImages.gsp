@@ -26,31 +26,17 @@
     <tr>
         <td align="center" style="padding: 20px;font-family: 'Roboto', sans-serif;font-size: 16px;line-height: 1.5;">
             <table border="0" cellpadding="0" cellspacing="0" width="650" style="background-color: #ffffff;font-family: 'Roboto', sans-serif;font-size: 16px;line-height: 1.5;border-spacing: 0;border-collapse: collapse;">
-                <!-- Logo -->
-                <tr>
-                    <td style="text-align: center; padding: 20px; background-color: #fff;">
-                        <a href="https://www.ala.org.au" target="_blank" >
-                            <img src="${grailsApplication.config.grails.serverURL + '/assets/email/logo-dark.png'}" height="60" alt="Logo" style="display: block; margin: auto;border: 0;line-height: 100%;">
-                        </a>
-                    </td>
-                </tr>
-                <!-- Header -->
-                <tr>
-                    <td height="120" style="color:white;background-color:#003A70;padding: 20px 10px 20px 10px;text-align: center;font-family: 'Roboto', sans-serif;font-size: 16px;line-height: 1.5;background-image:url(${grailsApplication.config.grails.serverURL}/assets/email/banner-ocean.png);background-position: top center;background-size: cover;background-repeat: no-repeat">
-                        <h1 style="font-size: 24px; color: #fff;">ALA Alerts - ${query.name}</h1>
-                        <p style="font-size: 16px; color: #fff;"><strong>${new SimpleDateFormat("dd MMM yyyy").format(new Date())}</strong></p>
-                    </td>
-                </tr>
+                <g:render template="/email/header" model="[title: query.name]"/>
                 <tr>
                     <td style="background-color: #E8E8E8;color: #000;padding: 40px 30px 40px 30px;text-align: center;font-family: 'Roboto', sans-serif;font-size: 22px;line-height: 1.5;">
                         <g:set var="totalRecords" value="${totalRecords}" />
                         <div>
-                        <g:formatNumber number="${totalRecords}" format="###,###" /> ${totalRecords == 1 ? ' record with images ' : ' records with images'} ${totalRecords == 1 ? 'has' : 'have'} been added
+                        <g:message code="${totalRecords == 1 ? 'email.biocacheimages.summary.one' : 'email.biocacheimages.summary.other'}" args="[g.formatNumber(number: totalRecords, format: '###,###')]"/>
                         </div>
                         <br/>
                         <div>
                             <g:if test="${moreInfo?.queryUrlUIUsed}">
-                                <a class="btn info-button" href="${moreInfo.queryUrlUIUsed}">View all records with new images</a>
+                                <a class="btn info-button" href="${moreInfo.queryUrlUIUsed}"><g:message code="email.biocacheimages.viewall"/></a>
                             </g:if>
                         </div>
                     </td>
@@ -67,7 +53,7 @@
                             <table style="width: 100%">
                                 <tr>
                                     <td colspan="4">
-                                        <h3>Dataset: <a href="${dataResourcePublicUrl}" style="color: #003A70;text-decoration: none;">${dataResourceName}</a></h3>
+                                        <h3><g:message code="email.label.dataset"/> <a href="${dataResourcePublicUrl}" style="color: #003A70;text-decoration: none;">${dataResourceName}</a></h3>
                                         <hr/>
                                     </td>
                                 </tr>

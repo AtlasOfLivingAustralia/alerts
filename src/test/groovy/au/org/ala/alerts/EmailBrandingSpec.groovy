@@ -1,0 +1,107 @@
+package au.org.ala.alerts
+
+import grails.testing.web.GrailsWebUnitTest
+import spock.lang.Specification
+import spock.lang.Unroll
+
+/**
+ * The alert emails take their branding (logo, header, footer) from the email.branding.* config
+ * and their text from i18n, so a portal other than the ALA can send them without ALA branding.
+ */
+class EmailBrandingSpec extends Specification implements GrailsWebUnitTest {
+
+    static final List<String> ALA_MARKS = ['Traditional Owners', 'GPO Box 1700', 'ala.org.au', 'ALA Alerts', 'NCRIS', 'CSIRO']
+
+    Map baseModel() {
+        [query           : [name: 'Capas espaciales', resourceName: 'Portal', baseUrlForUI: 'https://example.org', baseUrl: 'https://example.org/ws'],
+         title           : 'Capas espaciales',
+         moreInfo        : [queryUrlUIUsed: 'https://example.org/more'],
+         records         : [],
+         totalRecords    : 3,
+         unsubscribeOne  : 'https://example.org/unsubscribe',
+         stopNotification: 'https://example.org/notification/myAlerts']
+    }
+
+    void setPortalBranding() {
+        config.merge([
+                'skin.orgNameShort'               : 'GBIF.ES',
+                'email.branding.homeUrl'          : 'https://www.gbif.es',
+                'email.branding.logoUrl'          : 'https://www.gbif.es/logo.jpg',
+                'email.branding.bannerUrl'        : 'none',
+                'email.branding.headerColor'      : '#212121',
+                'email.branding.headerAccentColor': '#f26649',
+                'email.branding.footerColor'      : '#212121',
+                'email.branding.acknowledgement'  : '',
+                'email.branding.footerText'       : '<p>GBIF-ES es el Nodo Nacional de Información en Biodiversidad.</p>',
+                'email.branding.footerLogos'      : false,
+                'email.branding.mailingAddress'   : '',
+                'email.branding.contactEmail'     : 'info@gbif.es'])
+    }
+
+    void setAlaBranding() {
+        config.merge([
+                'skin.orgNameShort'             : 'ALA',
+                'email.branding.acknowledgement': '<p>The Atlas of Living Australia acknowledges Australia\'s Traditional Owners</p>',
+                'email.branding.mailingAddress' : 'Atlas of Living Australia, GPO Box 1700<br> Canberra ACT 2601 Australia'])
+    }
+
+    @Unroll
+    def "the #template email carries no ALA branding when a portal sets its own"() {
+        given:
+        setPortalBranding()
+
+        when:
+        String html = render(view: "/email/${template}", model: baseModel() + (template == 'biocacheImages' ? [records: [:]] : [:]))
+
+        then:
+        ALA_MARKS.every { !html.contains(it) }
+        html.contains('https://www.gbif.es/logo.jpg')
+        html.contains('href="https://www.gbif.es"')
+        html.contains('GBIF.ES Alerts - Capas espaciales')
+        html.contains('border-bottom: 4px solid #f26649')
+        !html.contains('banner-ocean.png')
+        html.contains('Nodo Nacional de Información en Biodiversidad')
+        html.contains('mailto:info@gbif.es')
+        html.contains('opted in to GBIF.ES alerts')
+
+        where:
+        template << ['biocache', 'biocacheImages', 'annotations', 'myAnnotations', 'datasets', 'dataresource', 'specieslist', 'layers']
+    }
+
+    def "with the ALA config the layers email keeps the ALA header and footer"() {
+        given:
+        setAlaBranding()
+
+        when:
+        String html = render(view: '/email/layers', model: baseModel())
+
+        then:
+        html.contains('ALA Alerts - Capas espaciales')
+        html.contains('href="https://www.ala.org.au"')
+        html.contains('/assets/email/logo-dark.png')
+        html.contains('banner-ocean.png')
+        html.contains('Traditional Owners')
+        html.contains('GPO Box 1700')
+        html.contains('NCRIS logo')
+        html.contains('3 spatial layers have been updated')
+    }
+
+    def "the layers email labels come from i18n"() {
+        given:
+        setPortalBranding()
+        Map model = baseModel() + [records: [[displayname: 'Riqueza', keywords: 'riqueza', source: 'MITECO',
+                                              minlatitude: 27.6, maxlatitude: 43.8, minlongitude: -18.3, maxlongitude: 4.4,
+                                              description: 'Número de especies', type: 'Contextual', classification1: 'Nacional']],
+                                   totalRecords: 1]
+
+        when:
+        String html = render(view: '/email/layers', model: model)
+
+        then:
+        html.contains('1 spatial layer has been updated')
+        html.contains('Keywords: riqueza')
+        html.contains('Source: MITECO')
+        html.contains('Extents: Latitude 27.6 to 43.8, Longitude -18.3 to 4.4')
+        html.contains('Layer type: Contextual')
+    }
+}
