@@ -22,6 +22,29 @@ class EmailBrandingSpec extends Specification implements GrailsWebUnitTest {
          stopNotification: 'https://example.org/notification/myAlerts']
     }
 
+    /** Unit tests load neither application.yml nor messages.properties: start every test from the ALA defaults. */
+    def setup() {
+        Properties messages = new Properties()
+        new File('grails-app/i18n/messages.properties').withReader('UTF-8') { messages.load(it) }
+        messages.each { k, v ->
+            messageSource.addMessage(k as String, Locale.default, v as String)
+            messageSource.addMessage(k as String, Locale.ENGLISH, v as String)
+        }
+        config.merge([
+                'skin.orgNameShort'               : 'ALA',
+                'email.branding.homeUrl'          : 'https://www.ala.org.au',
+                'email.branding.logoUrl'          : '',
+                'email.branding.bannerUrl'        : '',
+                'email.branding.headerColor'      : '#003A70',
+                'email.branding.headerAccentColor': '',
+                'email.branding.footerColor'      : '#C44D34',
+                'email.branding.acknowledgement'  : '',
+                'email.branding.footerText'       : '',
+                'email.branding.footerLogos'      : true,
+                'email.branding.mailingAddress'   : '',
+                'email.branding.contactEmail'     : ''])
+    }
+
     void setPortalBranding() {
         config.merge([
                 'skin.orgNameShort'               : 'GBIF.ES',
