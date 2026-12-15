@@ -120,6 +120,18 @@ class EmailBrandingSpec extends Specification implements GrailsWebUnitTest {
         html.contains('1234 datasets have been updated')
     }
 
+    def "a list email with no total counts the records it lists"() {
+        given:
+        setPortalBranding()
+        Map model = baseModel() + [records: [[displayname: 'A'], [displayname: 'B']], totalRecords: 0]
+
+        when:
+        String html = render(view: '/email/layers', model: model)
+
+        then:
+        html.contains('2 spatial layers have been updated')
+    }
+
     def "the layers email labels come from i18n"() {
         given:
         setPortalBranding()
