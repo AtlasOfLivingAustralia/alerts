@@ -145,7 +145,7 @@
                 </tr>
                 <tr>
                     <td style="padding: 35px 70px 35px 70px;background-color: #ffffff;color: #000;font-family: 'Roboto', sans-serif;font-size: 14px;line-height: 1.43;text-align: center;">
-                        <g:if test=\"${grailsApplication.config.getProperty('email.branding.footerLogos', Boolean, true)}\">
+                        <g:if test="${grailsApplication.config.getProperty('email.branding.footerLogos', Boolean, true)}">
                         <p>
                             <a href="https://www.education.gov.au/national-collaborative-research-infrastructure-strategy-ncris"><img loading="lazy"  src="${grailsApplication.config.grails.serverURL}/assets/email/NCRIS_150px-150x109.jpg" alt="NCRIS logo" width="125" height="90"></a>&nbsp;
                             &nbsp;<a href="https://csiro.au/"><img loading="lazy" src="${grailsApplication.config.grails.serverURL}/assets/email/CSIRO_Solid_RGB-150x150.png" alt="CSIRO logo" width="90" height="90"></a>&nbsp;
@@ -153,9 +153,9 @@
                         </p>
                         </g:if>
                         <div style="margin-top: 25px;">
-                            <g:if test=\"${grailsApplication.config.getProperty('email.branding.mailingAddress', String, '')}\">
+                            <g:if test="${grailsApplication.config.getProperty('email.branding.mailingAddress', String, '')}">
                             <div>
-                                <p><g:message code=\"email.footer.mailingaddress\"/> </p>
+                                <p><g:message code="email.footer.mailingaddress"/> </p>
                                 ${raw(grailsApplication.config.getProperty('email.branding.mailingAddress', String, ''))}
                             </div>
                             </g:if>

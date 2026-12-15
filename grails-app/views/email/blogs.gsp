@@ -85,7 +85,7 @@
       </div>
       <div class="info-div normal-font-color" style="padding: 20px 70px 14px 70px;background-color: #ffffff;font-size: 14px;line-height: 1.43;letter-spacing: -0.2px;color: #000000;text-align: center;">
         <div>
-          <g:if test=\"${grailsApplication.config.getProperty('email.branding.footerLogos', Boolean, true)}\">
+          <g:if test="${grailsApplication.config.getProperty('email.branding.footerLogos', Boolean, true)}">
           <img src="${grailsApplication.config.grails.serverURL}/assets/email/ncris.png" alt="Affiliated orgs" usemap="#orgsMap" height="80" style="border: 0;line-height: 100%;outline: 0;">
           <map name="orgsMap">
             <area shape="rect" coords="0,0,100,100" href="https://www.education.gov.au/ncris" alt="NCRIS">
@@ -95,9 +95,9 @@
           </g:if>
           <div>
             You are receiving this email because you opted in to ALA blog alerts.
-            <g:if test=\"${grailsApplication.config.getProperty('email.branding.mailingAddress', String, '')}\">
+            <g:if test="${grailsApplication.config.getProperty('email.branding.mailingAddress', String, '')}">
             <div>
-                <p><g:message code=\"email.footer.mailingaddress\"/> </p>
+                <p><g:message code="email.footer.mailingaddress"/> </p>
                 ${raw(grailsApplication.config.getProperty('email.branding.mailingAddress', String, ''))}
             </div>
             </g:if>
