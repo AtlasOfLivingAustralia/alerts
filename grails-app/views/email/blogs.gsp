@@ -94,7 +94,7 @@
           </map>
           </g:if>
           <div>
-            You are receiving this email because you opted in to ALA blog alerts.
+            <g:message code="email.footer.optin.blogs" args="[grailsApplication.config.getProperty('skin.orgNameShort', String, 'ALA')]"/>
             <g:if test="${grailsApplication.config.getProperty('email.branding.mailingAddress', String, '')}">
             <div>
                 <p><g:message code="email.footer.mailingaddress"/> </p>
