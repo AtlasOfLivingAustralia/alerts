@@ -1,7 +1,7 @@
 <%@ page contentType="text/html"%>
 <%@ page import="java.text.SimpleDateFormat" %>
 <%@ page import="org.apache.commons.lang3.StringUtils" %>
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="${grailsApplication.config.getProperty('siteDefaultLanguage', String, 'en')}">
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -18,28 +18,14 @@
     <tr>
         <td align="center" style="padding: 20px;font-family: 'Roboto', sans-serif;font-size: 16px;line-height: 1.5;">
             <table style="width: 650px; background-color: #ffffff; font-family: 'Roboto', sans-serif;font-size: 16px;line-height: 1.5;border-spacing: 0;border-collapse: collapse;">
-                <!-- Logo -->
-                <tr>
-                    <td style="text-align: center; padding: 20px; background-color: #fff;">
-                        <a href="https://www.ala.org.au" target="_blank" >
-                            <img src="${grailsApplication.config.grails.serverURL + '/assets/email/logo-dark.png'}" height="60" alt="Logo" style="display: block; margin: auto;border: 0;line-height: 100%;">
-                        </a>
-                    </td>
-                </tr>
-                <!-- Header -->
-                <tr>
-                    <td height="120" style="color:white;background-color:#003A70;padding: 20px 10px 20px 10px;text-align: center;font-family: 'Roboto', sans-serif;font-size: 16px;line-height: 1.5;background-image:url(${grailsApplication.config.grails.serverURL}/assets/email/banner-ocean.png);background-position: top center;background-size: cover;background-repeat: no-repeat">
-                        <h1 style="font-size: 24px; color: #fff;">ALA Alerts - ${query.name}</h1>
-                        <p style="font-size: 16px; color: #fff;"><strong>${new SimpleDateFormat("dd MMM yyyy").format(new Date())}</strong></p>
-                    </td>
-                </tr>
+                <g:render template="/email/header" model="[title: query.name]"/>
                 <tr>
                     <td style="background-color: #E8E8E8;color: #000;padding: 40px 30px 40px 30px;text-align: center;font-family: 'Roboto', sans-serif;font-size: 22px;line-height: 1.5;">
-                        <div> <g:formatNumber number="${totalRecords}" format="###,###" /> occurrence ${totalRecords == 1 ? 'record' : 'records'} ${totalRecords == 1 ? 'has' : 'have'} been added
+                        <div> <g:message code="${totalRecords == 1 ? 'email.biocache.summary.one' : 'email.biocache.summary.other'}" args="[g.formatNumber(number: totalRecords, format: '###,###')]"/>
                         </div>
                         <div>
                             <g:if test="${moreInfo?.queryUrlUIUsed}">
-                                <a class="btn info-button" href="${moreInfo.queryUrlUIUsed}">View all new records</a>
+                                <a class="btn info-button" href="${moreInfo.queryUrlUIUsed}"><g:message code="email.biocache.viewall"/></a>
                             </g:if>
                         </div>
                     </td>
@@ -64,22 +50,22 @@
                                             ${oc.stateProvince}<br/>
                                         </g:if>
                                         <g:if test="${oc.family}">
-                                            Family: ${oc.family}<br/>
+                                            <g:message code="email.label.family"/> ${oc.family}<br/>
                                         </g:if>
                                         <g:if test="${oc.dataResourceName}">
-                                            Source: ${oc.dataResourceName}
+                                            <g:message code="email.label.source"/> ${oc.dataResourceName}
                                         </g:if>
                                     </p>
                                 </td>
                                 <td class="annotation" nowrap="nowrap" style="width: 30%">
                                     <g:if test="${oc.eventDate}">
-                                        Date created: ${new SimpleDateFormat("dd MMM yyyy").format(oc.eventDate)}<br/>
+                                        <g:message code="email.label.datecreated"/> ${new SimpleDateFormat("dd MMM yyyy").format(oc.eventDate)}<br/>
                                     </g:if>
                                 </td>
                                 <td style="width: 33%; text-align: center; vertical-align: middle;" >
                                     <g:if test="${oc.image != null}">
                                         <a href="${occurrencelink}">
-                                            <img src="${oc.smallImageUrl}" alt="image for record" style="vertical-align: top;max-width: 150px; width: 150px; height: 150px;border-radius: 6px;line-height: 100%;"/>
+                                            <img src="${oc.smallImageUrl}" alt="${message(code:'biocache.alt.image.for.record')}" style="vertical-align: top;max-width: 150px; width: 150px; height: 150px;border-radius: 6px;line-height: 100%;"/>
                                         </a>
                                     </g:if>
                                     <g:elseif test="${oc.image}">
@@ -88,7 +74,7 @@
                                         </a>
                                     </g:elseif>
                                     <g:else>
-                                        <img src="${grailsApplication.config.grails.serverURL}/assets/email/no-image-available.png" alt="No images" style="vertical-align: top;max-width: 150px; width: 150px;height: 150px;border-radius: 6px;line-height: 100%;" />
+                                        <img src="${grailsApplication.config.grails.serverURL}/assets/email/no-image-available.png" alt="${message(code:'email.image.none')}" style="vertical-align: top;max-width: 150px; width: 150px;height: 150px;border-radius: 6px;line-height: 100%;" />
                                     </g:else>
                                 </td>
                            </tr>

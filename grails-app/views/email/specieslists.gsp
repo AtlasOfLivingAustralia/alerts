@@ -1,5 +1,5 @@
 <%@ page contentType="text/html"%>
-<html>
+<html lang="${grailsApplication.config.getProperty('siteDefaultLanguage', String, 'en')}">
   <head><title><g:message code="alert.title" args="[grailsApplication.config.skin.orgNameLong]" /></title></head>
   <body>
     <h3><g:message code="alert.title" args="[grailsApplication.config.skin.orgNameLong]"/></h3>
