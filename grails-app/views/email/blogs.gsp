@@ -1,7 +1,7 @@
 <%@ page contentType="text/html" %>
 <%@ page import="java.text.SimpleDateFormat" %>
 <%@ page import="org.apache.commons.lang3.StringUtils" %>
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="${grailsApplication.config.getProperty('siteDefaultLanguage', String, 'en')}" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <meta charset="UTF-8">
@@ -18,8 +18,8 @@
         <img src="${grailsApplication.config.getProperty('email.branding.logoUrl', String, '') ?: grailsApplication.config.grails.serverURL + '/assets/email/logo-dark.png'}" height="60" alt="" style="border: 0;line-height: 100%;outline: 0;">
         </a>
       </div>
-      <div class="background-image-div padding " style="padding: 20px 10px 20px 10px;vertical-align: top; text-align:center;background-image: url(${grailsApplication.config.grails.serverURL}/assets/email/banner-ocean.png);">
-        <div class="default-font large-white-font" style="vertical-align: top;font-family: 'Lato', Helvetica, Roboto, sans-serif;font-size: 24px;font-weight: 700;line-height: 1.42;letter-spacing: -0.4px;color: #ffffff;">Latest ALA Blog Updates</div>
+      <div class="background-image-div padding " style="padding: 20px 10px 20px 10px;vertical-align: top; text-align:center;background-color: ${grailsApplication.config.getProperty('email.branding.headerColor', String, '#003A70')};<g:if test="${grailsApplication.config.getProperty('email.branding.bannerUrl', String, '') != 'none'}">background-image: url(${grailsApplication.config.getProperty('email.branding.bannerUrl', String, '') ?: grailsApplication.config.grails.serverURL + '/assets/email/banner-ocean.png'});</g:if>">
+        <div class="default-font large-white-font" style="vertical-align: top;font-family: 'Lato', Helvetica, Roboto, sans-serif;font-size: 24px;font-weight: 700;line-height: 1.42;letter-spacing: -0.4px;color: #ffffff;"><g:message code="email.blogs.title" args="[grailsApplication.config.getProperty('skin.orgNameShort', String, 'ALA')]"/></div>
         <br>
         <div class="default-font" style="vertical-align: top;font-family: 'Lato', Helvetica, Roboto, sans-serif;font-size: 16px;font-weight: 500;line-height: 1.42;letter-spacing: -0.4px;color: #ffffff;">
           <b>${new SimpleDateFormat("dd MMM yyyy").format(new Date())}</b>
@@ -76,7 +76,7 @@
       </g:each>
       <div class="button-div" style="padding: 20px 20px 20px 20px;background-color: white;display: flex;flex-direction: row;justify-content: center;">
         <a href="${grailsApplication.config.ala.baseURL + '/blog'}">
-        <button class="record-button" style="background-color: #C44D34;cursor: pointer;border: 0;border-radius: 10px;color: white;padding: 11px 19px;text-align: center;display: inline-block;font-size: 16px;"><strong>All ALA news &amp; updates</strong>
+        <button class="record-button" style="background-color: #C44D34;cursor: pointer;border: 0;border-radius: 10px;color: white;padding: 11px 19px;text-align: center;display: inline-block;font-size: 16px;"><strong><g:message code="email.blogs.all" args="[grailsApplication.config.getProperty('skin.orgNameShort', String, 'ALA')]"/></strong>
         </button>
         </a>
       </div>
@@ -102,7 +102,7 @@
             </div>
             </g:if>
             <br>
-            Don't want to receive these emails? You can <a href="${unsubscribeOne}" style="color: #C44D34;">unsubscribe</a>.
+            <g:message code="email.unsubscribe.short" args="[unsubscribeOne]"/>
           </div>
         </div>
       </div>

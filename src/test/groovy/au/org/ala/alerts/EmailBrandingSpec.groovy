@@ -91,6 +91,23 @@ class EmailBrandingSpec extends Specification implements GrailsWebUnitTest {
         template << ['biocache', 'biocacheImages', 'annotations', 'myAnnotations', 'datasets', 'dataresource', 'specieslist', 'layers']
     }
 
+    def "the blogs email takes the portal name, banner and footer from the config"() {
+        given:
+        setPortalBranding()
+        config.merge(['ala.baseURL': 'https://www.gbif.es', 'siteDefaultLanguage': 'es'])
+
+        when:
+        String html = render(view: '/email/blogs', model: baseModel() + [records: []])
+
+        then:
+        ALA_MARKS.every { !html.contains(it) }
+        html.contains('Latest GBIF.ES Blog Updates')
+        html.contains('All GBIF.ES news &amp; updates')
+        !html.contains('banner-ocean.png')
+        html.contains("Don't want to receive these emails? You can <a href=\"https://example.org/unsubscribe\">unsubscribe</a>.")
+        html.contains('lang="es"')
+    }
+
     def "with the ALA config the layers email keeps the ALA header and footer"() {
         given:
         setAlaBranding()
